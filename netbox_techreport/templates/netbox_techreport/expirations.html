@@ -1,0 +1,80 @@
+{% extends 'generic/_base.html' %}
+{% load helpers %}
+{% load django_tables2 %}
+
+{% block title %}Expirations{% endblock %}
+
+{% block subtitle %}
+  <div class="text-secondary">{{ report_label }} report &middot; {{ report.today|date:"Y-m-d" }}</div>
+{% endblock subtitle %}
+
+{% block content %}
+  <style>
+    .techreport-count { font-size: 2.5rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+    .techreport-card { color: inherit; text-decoration: none; }
+    .techreport-card:hover .card { box-shadow: 0 0 0 1px var(--tblr-border-color-dark, rgba(0, 0, 0, 0.2)); }
+  </style>
+
+  <div class="alert alert-info" role="alert">
+    <i class="mdi mdi-information"></i> {{ decommissioning_note }}
+  </div>
+
+  {# Report menu: EoL / Contract #}
+  <div class="btn-group mb-3" role="group" aria-label="Report">
+    {% for item in report_types %}
+      <a href="{{ item.url }}" class="btn {% if item.active %}btn-primary{% else %}btn-outline-primary{% endif %}">{{ item.label }}</a>
+    {% endfor %}
+  </div>
+
+  {% if not lifecycle_installed %}
+    <div class="alert alert-secondary" role="alert">
+      The <a href="https://github.com/DanSheps/netbox-lifecycle">netbox-lifecycle</a> plugin is not installed, so
+      there are no EoL or contract dates to report.
+    </div>
+  {% endif %}
+
+  {# Counters — each one narrows the table below to that bucket #}
+  <div class="row row-cards mb-3">
+    {% for card in cards %}
+      <div class="col-sm-6 col-lg">
+        <a href="{{ card.url }}" class="techreport-card" title="{% if card.active %}Show all items{% else %}Show only these items{% endif %}">
+          <div class="card h-100"{% if card.active %} style="border-color: {{ card.color }}"{% endif %}>
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div class="fw-bold">{{ card.label }}</div>
+                <i class="mdi {{ card.icon }} fs-2" style="color: {{ card.color }}" aria-hidden="true"></i>
+              </div>
+              <div class="techreport-count mt-2" style="color: {{ card.color }}">{{ card.count }}</div>
+            </div>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if report.excluded %}
+    <div class="alert alert-secondary" role="alert">
+      {{ report.excluded }} item{{ report.excluded|pluralize }} hidden by
+      <a href="{% url 'plugins:netbox_techreport:excluderule_list' %}">exclude rules</a> and not counted above.
+    </div>
+  {% endif %}
+
+  {# Every item, most critical first #}
+  <div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h2 class="card-title mb-0">
+        {{ report_label }}
+        {% if state_label %}
+          <span class="badge text-bg-secondary ms-1">{{ state_label }}</span>
+          <a href="{{ clear_state_url }}" class="small ms-1">show all</a>
+        {% endif %}
+      </h2>
+      <a href="{{ export_url }}" class="btn btn-sm btn-outline-secondary">
+        <i class="mdi mdi-download" aria-hidden="true"></i> Export CSV
+      </a>
+    </div>
+    <div class="table-responsive">
+      {% render_table table %}
+    </div>
+  </div>
+{% endblock content %}

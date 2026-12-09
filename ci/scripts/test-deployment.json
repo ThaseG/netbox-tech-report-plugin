@@ -1,0 +1,355 @@
+{
+  "dcim/manufacturers/": [
+    {
+      "name": "Cisco",
+      "slug": "cisco"
+    },
+    {
+      "name": "Fortinet",
+      "slug": "fortinet"
+    },
+    {
+      "name": "Juniper",
+      "slug": "juniper"
+    }
+  ],
+  "dcim/platforms/": [
+    {
+      "name": "IOS-XE",
+      "slug": "ios-xe",
+      "manufacturer": "cisco"
+    },
+    {
+      "name": "FortiOS",
+      "slug": "fortios",
+      "manufacturer": "fortinet"
+    },
+    {
+      "name": "Junos",
+      "slug": "junos",
+      "manufacturer": "juniper"
+    }
+  ],
+  "dcim/sites/": [
+    {
+      "name": "Headquarters",
+      "slug": "hq"
+    }
+  ],
+  "dcim/device-roles/": [
+    {
+      "name": "Firewall",
+      "slug": "firewall"
+    },
+    {
+      "name": "Router",
+      "slug": "router"
+    },
+    {
+      "name": "Switch",
+      "slug": "switch"
+    }
+  ],
+  "dcim/device-types/": [
+    {
+      "manufacturer": "cisco",
+      "model": "ISR 4331",
+      "slug": "isr-4331"
+    },
+    {
+      "manufacturer": "cisco",
+      "model": "Catalyst 9300",
+      "slug": "catalyst-9300"
+    },
+    {
+      "manufacturer": "fortinet",
+      "model": "FortiGate 100F",
+      "slug": "fortigate-100f"
+    },
+    {
+      "manufacturer": "juniper",
+      "model": "MX204",
+      "slug": "mx204"
+    }
+  ],
+  "dcim/module-types/": [
+    {
+      "manufacturer": "cisco",
+      "model": "NIM-ES2-4"
+    },
+    {
+      "manufacturer": "cisco",
+      "model": "C9300-NM-8X"
+    }
+  ],
+  "dcim/devices/": [
+    {
+      "name": "hq-fw-1",
+      "site": "hq",
+      "device_type": "fortigate-100f",
+      "role": "firewall",
+      "platform": "fortios"
+    },
+    {
+      "name": "hq-fw-2",
+      "site": "hq",
+      "device_type": "fortigate-100f",
+      "role": "firewall",
+      "platform": "fortios"
+    },
+    {
+      "name": "hq-rtr-1",
+      "site": "hq",
+      "device_type": "isr-4331",
+      "role": "router",
+      "platform": "ios-xe"
+    },
+    {
+      "name": "hq-rtr-2",
+      "site": "hq",
+      "device_type": "mx204",
+      "role": "router",
+      "platform": "junos"
+    },
+    {
+      "name": "hq-sw-1",
+      "site": "hq",
+      "device_type": "catalyst-9300",
+      "role": "switch",
+      "platform": "ios-xe"
+    },
+    {
+      "name": "lab-fw-1",
+      "site": "hq",
+      "device_type": "fortigate-100f",
+      "role": "firewall",
+      "platform": "fortios",
+      "comments": "Hidden from the reports and alerts by the exclude rule \"Ignore Lab\"."
+    },
+    {
+      "name": "old-rtr-1",
+      "site": "hq",
+      "device_type": "isr-4331",
+      "role": "router",
+      "status": "decommissioning",
+      "comments": "Decommissioning: never in the reports or alerts."
+    }
+  ],
+  "dcim/module-bays/": [
+    {
+      "device": "hq-rtr-1",
+      "name": "NIM 0/1"
+    },
+    {
+      "device": "hq-sw-1",
+      "name": "Network Module 1"
+    }
+  ],
+  "dcim/modules/": [
+    {
+      "device": "hq-rtr-1",
+      "module_bay": "NIM 0/1",
+      "module_type": "NIM-ES2-4",
+      "serial": "FOC-NIM-0001"
+    },
+    {
+      "device": "hq-sw-1",
+      "module_bay": "Network Module 1",
+      "module_type": "C9300-NM-8X",
+      "serial": "FOC-NM-0001"
+    }
+  ],
+  "virtualization/cluster-types/": [
+    {
+      "name": "VMware",
+      "slug": "vmware"
+    }
+  ],
+  "virtualization/clusters/": [
+    {
+      "name": "hq-cluster-1",
+      "type": "vmware"
+    }
+  ],
+  "virtualization/virtual-machines/": [
+    {
+      "name": "hq-fw-vm-1",
+      "cluster": "hq-cluster-1",
+      "platform": "fortios"
+    },
+    {
+      "name": "hq-app-vm-1",
+      "cluster": "hq-cluster-1"
+    }
+  ],
+  "tenancy/contacts/": [
+    {
+      "name": "Network Operations",
+      "email": "noc@example.com"
+    }
+  ],
+  "plugins/lifecycle/hardwarelifecycle/": [
+    {
+      "assigned_object_type": "dcim.devicetype",
+      "assigned_object_id": "dcim/device-types/::isr-4331",
+      "end_of_support": "@today-30",
+      "description": "EoL report: Expired"
+    },
+    {
+      "assigned_object_type": "dcim.devicetype",
+      "assigned_object_id": "dcim/device-types/::fortigate-100f",
+      "end_of_support": "@today+8",
+      "description": "EoL report: Expiration in 10 days"
+    },
+    {
+      "assigned_object_type": "dcim.devicetype",
+      "assigned_object_id": "dcim/device-types/::mx204",
+      "end_of_support": "@today+25",
+      "description": "EoL report: Expiration in 30 days"
+    },
+    {
+      "assigned_object_type": "dcim.devicetype",
+      "assigned_object_id": "dcim/device-types/::catalyst-9300",
+      "end_of_support": "@today+50",
+      "description": "EoL report: Expiration in 60 days"
+    },
+    {
+      "assigned_object_type": "dcim.moduletype",
+      "assigned_object_id": "dcim/module-types/::NIM-ES2-4",
+      "end_of_support": "@today+400",
+      "description": "EoL report: No Expiration Soon"
+    }
+  ],
+  "plugins/lifecycle/vendor/": [
+    {
+      "name": "Cisco Systems"
+    },
+    {
+      "name": "Fortinet Inc"
+    }
+  ],
+  "plugins/lifecycle/supportcontract/": [
+    {
+      "vendor": "Cisco Systems",
+      "contract_id": "CON-SNT-HQ",
+      "start": "@today-360",
+      "end": "@today+5"
+    },
+    {
+      "vendor": "Cisco Systems",
+      "contract_id": "CON-SNT-OLD",
+      "start": "@today-730",
+      "end": "@today-10"
+    },
+    {
+      "vendor": "Fortinet Inc",
+      "contract_id": "FC-10-HQ",
+      "start": "@today-300",
+      "end": "@today+40"
+    }
+  ],
+  "plugins/lifecycle/supportcontractassignment/": [
+    {
+      "contract": "CON-SNT-HQ",
+      "device": "hq-rtr-1"
+    },
+    {
+      "contract": "CON-SNT-HQ",
+      "device": "hq-rtr-1",
+      "module": "FOC-NIM-0001"
+    },
+    {
+      "contract": "CON-SNT-OLD",
+      "device": "hq-sw-1"
+    },
+    {
+      "contract": "FC-10-HQ",
+      "device": "hq-fw-1"
+    },
+    {
+      "contract": "FC-10-HQ",
+      "device": "hq-fw-2",
+      "end": "@today+15",
+      "description": "Assignment end date differs from the contract's"
+    },
+    {
+      "contract": "FC-10-HQ",
+      "virtual_machine": "hq-fw-vm-1"
+    }
+  ],
+  "plugins/techreport/emails/": [
+    {
+      "name": "Corporate Relay",
+      "email_from": "noreply-alerts@example.com",
+      "server": "10.11.12.13",
+      "description": "Internal relay: port 25, no authentication"
+    },
+    {
+      "name": "Office 365",
+      "email_from": "noreply-alerts@example.com",
+      "server": "smtp.office365.com",
+      "port": 587,
+      "security": "starttls",
+      "username": "MailSenderAccount",
+      "password": "MailSenderPassword",
+      "_patch": {
+        "description": "Authenticated submission (STARTTLS)"
+      }
+    }
+  ],
+  "plugins/techreport/alerts/": [
+    {
+      "name": "FW Alerting",
+      "expiration_in": 25,
+      "repeat_warning": true,
+      "email_settings": "Corporate Relay",
+      "alert_to": "person1@example.com,person2@example.com",
+      "report_type": "eol",
+      "manufacturers": [
+        "fortinet"
+      ],
+      "description": "FortiGate EoL within 25 days (hq-fw-1, hq-fw-2; lab-fw-1 is excluded)."
+    },
+    {
+      "name": "HQ Router Contracts",
+      "expiration_in": 30,
+      "repeat_warning": false,
+      "email_settings": "Office 365",
+      "alert_to": "noc@example.com",
+      "report_type": "contract",
+      "device_types": [
+        "isr-4331"
+      ],
+      "platforms": [
+        "ios-xe"
+      ],
+      "description": "Sent once per item: hq-rtr-1 and its NIM module."
+    },
+    {
+      "name": "Firewall VM Contracts",
+      "expiration_in": 60,
+      "email_settings": "Office 365",
+      "alert_to": "noc@example.com",
+      "report_type": "contract",
+      "virtual_machines": [
+        "hq-fw-vm-1"
+      ],
+      "optional": {
+        "owner": "security-operations"
+      },
+      "_patch": {
+        "expiration_in": 45
+      }
+    }
+  ],
+  "plugins/techreport/exclude/": [
+    {
+      "name": "Ignore Lab",
+      "reason": "Devices in lab are using temporary licenses",
+      "requestor": "Network Operations",
+      "devices": [
+        "lab-fw-1"
+      ]
+    }
+  ]
+}

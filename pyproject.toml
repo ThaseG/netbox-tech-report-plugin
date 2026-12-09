@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "netbox-tech-report-plugin"
+# Kept in sync with NETBOX_TECHREPORT_PLUGIN_VERSION in versions.sh — the
+# Code-Review stage of ci-cd.yml fails the build if these two drift apart.
+version = "0.1.0"
+description = "Tech Reports for NetBox: EoL / support contract expiration reports with e-mail alert rules and exclude rules."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [
+    { name = "ThaseG" },
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Django",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: BSD License",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3 :: Only",
+]
+keywords = ["netbox", "netbox-plugin", "eol", "lifecycle", "support-contract", "report", "alerting"]
+# netbox-lifecycle (the source of the EoL / contract dates) is optional: without it the reports are empty.
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ThaseG/netbox-tech-report-plugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["netbox_techreport"]
+
+[tool.ruff]
+# Baseline copied from netbox-community/netbox's own pyproject.toml so
+# plugin code style matches upstream conventions.
+line-length = 120
+indent-width = 4
+respect-gitignore = true
+target-version = "py312"
+# Migrations are generated/frozen field snapshots, not hand-authored code —
+# line-length and import-sort rules on them just produce noise.
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+extend-select = [
+    "E1",   # pycodestyle errors: indentation-related
+    "E2",   # pycodestyle errors: whitespace-related
+    "E3",   # pycodestyle errors: blank lines / spacing around definitions
+    "E501", # pycodestyle: line too long (enforced via line-length above)
+    "W",    # pycodestyle warnings
+    "I",    # import sorting (isort-equivalent)
+]
+# E1/E2/E3 need preview mode to take effect at all (matches upstream NetBox's
+# own pyproject.toml, which sets this for the same reason).
+preview = true
+
+[tool.ruff.format]
+# NetBox core consistently uses single quotes.
+quote-style = "single"
+indent-style = "space"
+line-ending = "lf"

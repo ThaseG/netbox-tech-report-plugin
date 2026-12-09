@@ -1,0 +1,8 @@
+{% extends 'generic/object_edit.html' %}
+
+{% block content %}
+  <div class="alert alert-warning" role="alert">
+    <i class="mdi mdi-alert"></i> Be aware that all exclude rules are also affecting alerting rules!
+  </div>
+  {{ block.super }}
+{% endblock content %}

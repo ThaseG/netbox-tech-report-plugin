@@ -1,0 +1,17 @@
+CLAUDE.md
+data-model.txt
+.DS_Store
+.claude/*
+
+# Runtime secrets / generated environment files — never commit real values
+ci/docker/.env
+.env
+*.env.local
+env.txt
+
+# Python build artifacts (netbox_techreport plugin package)
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.ruff_cache/

@@ -1,0 +1,32 @@
+# Builds the base NetBox image with this repo's own first-party "netbox_techreport"
+# plugin baked in, plus netbox-lifecycle (plugin_requirements.txt): the source of
+# the EoL / support contract dates the reports and alerts are built from. It is an
+# optional dependency of netbox_techreport (without it the reports are empty), so
+# installing it here makes CI cover the real data paths.
+#
+# Build context is the repo root (see docker-compose.yml's build.context),
+# so paths below are relative to the repo root, not this file's directory.
+ARG NETBOX_VERSION
+FROM netboxcommunity/netbox:${NETBOX_VERSION}
+
+COPY ci/docker/plugin_requirements.txt /opt/netbox/
+RUN /usr/local/bin/uv pip install -r /opt/netbox/plugin_requirements.txt
+
+# Installed as a regular (non-editable) package — the image is rebuilt from
+# source on every deploy, so there's no need for an editable install.
+# LICENSE and README.md are required too: pyproject.toml's
+# `license = { file = "LICENSE" }` and `readme = "README.md"` make
+# hatchling fail the build if either isn't present alongside it.
+COPY pyproject.toml /opt/netbox-plugin-src/pyproject.toml
+COPY LICENSE README.md /opt/netbox-plugin-src/
+COPY netbox_techreport /opt/netbox-plugin-src/netbox_techreport
+RUN /usr/local/bin/uv pip install /opt/netbox-plugin-src
+
+COPY ci/docker/configuration/plugins.py /etc/netbox/config/plugins.py
+
+# Bake static files into the image at build time rather than regenerating
+# them on every container start. Dummy DEBUG/SECRET_KEY: collectstatic
+# doesn't touch the database or need real secrets, it only needs Django to
+# boot far enough to run.
+RUN DEBUG="true" SECRET_KEY="dummydummydummydummydummydummydummydummydummydummy" \
+    /opt/netbox/venv/bin/python /opt/netbox/netbox/manage.py collectstatic --no-input

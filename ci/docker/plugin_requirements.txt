@@ -1,0 +1,8 @@
+# NetBox plugins baked into the demo/CI image next to netbox_techreport (see Dockerfile-Plugins).
+# Pinned deliberately, same philosophy as versions.sh: nothing resolves to
+# "latest" so an upstream plugin release can't silently break the instance.
+# Bump after checking the plugin's compatibility table against NETBOX_VERSION in versions.sh.
+
+# https://github.com/DanSheps/netbox-lifecycle — source of the EoL ("End of Support") and
+# support contract dates (app label netbox_lifecycle). 1.1.9 is the release for NetBox 4.6.x.
+netbox-lifecycle==1.1.9
