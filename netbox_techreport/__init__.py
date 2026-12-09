@@ -5,7 +5,7 @@ class NetBoxTechReportConfig(PluginConfig):
     name = 'netbox_techreport'
     verbose_name = 'Tech Reports'
     description = 'Expiration reports (EoL / support contracts) with e-mail alert rules and exclude rules.'
-    version = '0.1.0'
+    version = '1.0.0'
     author = 'ThaseG'
     author_email = ''
     base_url = 'techreport'

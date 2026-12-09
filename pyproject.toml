@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "netbox-tech-report-plugin"
 # Kept in sync with NETBOX_TECHREPORT_PLUGIN_VERSION in versions.sh — the
 # Code-Review stage of ci-cd.yml fails the build if these two drift apart.
-version = "0.1.0"
+version = "1.0.0"
 description = "Tech Reports for NetBox: EoL / support contract expiration reports with e-mail alert rules and exclude rules."
 readme = "README.md"
 requires-python = ">=3.12"

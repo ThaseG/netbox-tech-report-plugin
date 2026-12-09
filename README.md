@@ -7,6 +7,15 @@ The first version has one report, **Expirations**. It lists every Device, Module
 [netbox-lifecycle](https://github.com/DanSheps/netbox-lifecycle). **Alerts** send a webhook to the Report Agent,
 which e-mails the recipients once an item's date is close (see [architecture.md](architecture.md)).
 
+## Compatibility
+
+| Plugin Version | NetBox Version | netbox-lifecycle | Python Version |
+| --- | --- | --- | --- |
+| 1.0.0 | 4.6.x | 1.1.9 (optional) | \>= 3.12 |
+
+The pinned combination built and deployed by this repo's CI/CD pipeline is tracked in [`versions.sh`](versions.sh)
+and [`plugin_requirements.txt`](ci/docker/plugin_requirements.txt).
+
 ## Data model
 
 The plugin menu **Tech Reports** has three sections.
@@ -125,15 +134,6 @@ Each entry in `items` looks like this:
 
 Set `PLUGINS_CONFIG = {'netbox_techreport': {'netbox_url': 'https://netbox.example.com'}}` so the `url` links are
 absolute.
-
-## Compatibility
-
-| Plugin Version | NetBox Version | netbox-lifecycle | Python Version |
-| --- | --- | --- | --- |
-| 0.1.x | 4.6.x | 1.1.9 (optional) | \>= 3.12 |
-
-The pinned combination built and deployed by this repo's CI/CD pipeline is tracked in [`versions.sh`](versions.sh)
-and [`plugin_requirements.txt`](ci/docker/plugin_requirements.txt).
 
 ## Installation
 
