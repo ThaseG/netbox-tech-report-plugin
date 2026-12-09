@@ -67,7 +67,8 @@ class RunAlertsTestCase(TestCase):
 
     def test_payload(self, flush_events):
         alert = self.alert(expiration_in=25)
-        summary = run_alerts(TODAY)
+        with mock.patch('netbox_techreport.events.get_plugin_config', return_value='https://netbox.example.com/'):
+            summary = run_alerts(TODAY)
         self.assertEqual(summary['alerts'], [{'id': alert.pk, 'alert': alert.name, 'matching': 2, 'sent': 2}])
         (event,) = flush_events.call_args.args[0]
         data = event['data']
